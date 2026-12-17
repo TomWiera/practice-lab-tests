@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/PracticeLab.Testing.Core/PracticeLab.Testing.Core.csproj" />
+    <Project Path="src/PracticeLab.Testing.Selenium/PracticeLab.Testing.Selenium.csproj" />
   </Folder>
 </Solution>
