@@ -15,7 +15,17 @@ public static class FailureArtifacts
             return;
         }
 
-        var screenshot = camera.GetScreenshot();
+        Screenshot screenshot;
+        try
+        {
+            screenshot = camera.GetScreenshot();
+        }
+        catch (WebDriverException exception)
+        {
+            TestContext.Progress.WriteLine($"Screenshot '{name}' could not be taken: {exception.Message}");
+            return;
+        }
+
         var directory = Path.Combine(TestContext.CurrentContext.WorkDirectory, "screenshots");
         Directory.CreateDirectory(directory);
 
