@@ -45,7 +45,7 @@ jobs:
         run: >
           dotnet test tests/PracticeLab.Architecture.Tests -c $CONFIGURATION --no-build
           --logger "trx;LogFileName=architecture.trx" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: trx-architecture
@@ -69,7 +69,7 @@ jobs:
         run: >
           dotnet test tests/PracticeLab.Api.Tests -c $CONFIGURATION
           --logger "trx;LogFileName=api.trx" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-api
@@ -96,7 +96,7 @@ jobs:
           dotnet test tests/PracticeLab.Selenium.Tests -c $CONFIGURATION
           --filter "$TEST_FILTER"
           --logger "trx;LogFileName=selenium.trx" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-selenium
@@ -131,14 +131,14 @@ jobs:
           dotnet test tests/PracticeLab.Playwright.Tests -c $CONFIGURATION --no-build
           --filter "$TEST_FILTER"
           --logger "trx;LogFileName=playwright-${{ matrix.browser }}.trx" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-playwright-${{ matrix.browser }}
           path: |
             TestResults/*.trx
             tests/PracticeLab.Playwright.Tests/bin/${{ env.CONFIGURATION }}/net10.0/allure-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: traces-playwright-${{ matrix.browser }}
@@ -166,7 +166,7 @@ jobs:
           find artifacts -type d -name allure-results -exec sh -c 'cp -r "$1"/. allure-results/' _ {} \;
       - name: Build Allure report
         run: npx --yes allure-commandline@2 generate allure-results --clean -o allure-report
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: allure-report
           path: allure-report
