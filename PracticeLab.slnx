@@ -9,5 +9,6 @@
     <Project Path="tests/PracticeLab.Selenium.Tests/PracticeLab.Selenium.Tests.csproj" />
     <Project Path="tests/PracticeLab.Playwright.Tests/PracticeLab.Playwright.Tests.csproj" />
     <Project Path="tests/PracticeLab.Api.Tests/PracticeLab.Api.Tests.csproj" />
+    <Project Path="tests/PracticeLab.Architecture.Tests/PracticeLab.Architecture.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PracticeLab.Api.Tests\PracticeLab.Api.Tests.csproj" />
+    <ProjectReference Include="..\PracticeLab.Playwright.Tests\PracticeLab.Playwright.Tests.csproj" />
+    <ProjectReference Include="..\PracticeLab.Selenium.Tests\PracticeLab.Selenium.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+</Project>
