@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
@@ -65,6 +66,21 @@ public sealed class TestScope : IAsyncDisposable
 
     private static string ScenarioIdOf(TestContext.TestAdapter test) =>
         test.Properties.Get(ScenarioAttribute.PropertyName) as string
-        ?? test.Method?.GetCustomAttributes<ScenarioAttribute>(inherit: false).FirstOrDefault()?.Id
+        ?? ScenarioIdDeclaredOn(test.ClassName, test.MethodName)
         ?? "unassigned";
+
+    private static string? ScenarioIdDeclaredOn(string? className, string? methodName)
+    {
+        if (className is null || methodName is null)
+        {
+            return null;
+        }
+
+        return AppDomain.CurrentDomain.GetAssemblies()
+            .Select(assembly => assembly.GetType(className))
+            .FirstOrDefault(type => type is not null)
+            ?.GetMethod(methodName)
+            ?.GetCustomAttribute<ScenarioAttribute>()
+            ?.Id;
+    }
 }
