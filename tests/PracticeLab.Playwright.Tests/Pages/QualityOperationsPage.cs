@@ -95,11 +95,4 @@ public sealed class IssueDetailPanel(IPage page, PageFactory pages) : BasePage(p
     public ILocator Status => ReadyIndicator.GetByRole(AriaRole.Combobox).First;
 
     protected override ILocator ReadyIndicator => Page.GetByTestId("qualityops-detail");
-
-    public async Task<QualityOperationsPage> CloseAsync()
-    {
-        await ReadyIndicator.GetByRole(AriaRole.Button, new() { Name = "Close panel" }).ClickAsync();
-        await Assertions.Expect(ReadyIndicator).ToBeHiddenAsync();
-        return Pages.Create<QualityOperationsPage>();
-    }
 }

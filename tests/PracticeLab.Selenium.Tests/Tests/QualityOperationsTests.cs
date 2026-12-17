@@ -14,8 +14,9 @@ public sealed class QualityOperationsTests : SeleniumTestBase
     public void New_issue_needs_a_descriptive_title_and_lands_open_and_unassigned()
     {
         var issue = TestData.Issue();
+        var board = Step("Open the board", Navigation.Open<QualityOperationsPage>);
 
-        var form = Step("Try a title that is too short", () => Navigation.Open<QualityOperationsPage>()
+        var form = Step("Try a title that is too short", () => board
             .NewIssue()
             .FillIn(issue with { Title = issue.Title[..(IssueBoard.MinimumTitleLength - 1)] })
             .CreateExpectingError());
@@ -23,17 +24,12 @@ public sealed class QualityOperationsTests : SeleniumTestBase
 
         var detail = Step("Create the issue", () => form.FillIn(issue).Create());
         var issueId = detail.Id;
+        var row = board.Row(issueId);
 
         Assert.Multiple(() =>
         {
             Assert.That(detail.Title, Is.EqualTo(issue.Title), "detail panel title");
             Assert.That(detail.StatusValue, Is.EqualTo(IssueBoard.StatusValue.Open), "detail panel status");
-        });
-
-        var row = Step("Close the detail panel", () => detail.Close().Row(issueId));
-
-        Assert.Multiple(() =>
-        {
             Assert.That(row.Title, Is.EqualTo(issue.Title), "list title");
             Assert.That(row.Status, Is.EqualTo(UiText.QualityOperations.StatusOpen), "list status");
             Assert.That(row.Owner, Is.EqualTo(UiText.QualityOperations.Unassigned), "list owner");

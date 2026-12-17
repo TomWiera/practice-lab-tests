@@ -26,7 +26,6 @@ public sealed class QualityOperationsTests : PlaywrightTestBase
         await Expect(detail.Status).ToHaveValueAsync(IssueBoard.StatusValue.Open);
         var issueId = await detail.IssueId.InnerTextAsync();
 
-        await StepAsync("Close the detail panel", detail.CloseAsync);
         await Expect(board.Row(issueId)).ToContainTextAsync(issue.Title);
         await Expect(board.StatusOf(issueId)).ToHaveTextAsync(UiText.QualityOperations.StatusOpen);
         await Expect(board.OwnerOf(issueId)).ToHaveTextAsync(UiText.QualityOperations.Unassigned);

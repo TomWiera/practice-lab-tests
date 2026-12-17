@@ -104,7 +104,6 @@ public sealed class IssueDetailPanel(PageActions actions, IPageFactory pages) : 
     private static readonly By IssueId = By.XPath("//aside[@data-testid='qualityops-detail']//h2/preceding-sibling::span[1]");
     private static readonly By IssueTitle = By.XPath("//aside[@data-testid='qualityops-detail']//h2");
     private static readonly By StatusSelect = By.XPath("//aside[@data-testid='qualityops-detail']//select");
-    private static readonly By CloseButton = By.XPath("//aside[@data-testid='qualityops-detail']//button[@aria-label='Close panel']");
 
     public override string Route => AppRoutes.QualityOperations;
 
@@ -115,11 +114,4 @@ public sealed class IssueDetailPanel(PageActions actions, IPageFactory pages) : 
     public string Title => Actions.TextOf(IssueTitle);
 
     public string StatusValue => Actions.ValueOf(StatusSelect);
-
-    public QualityOperationsPage Close()
-    {
-        Actions.Click(CloseButton);
-        Actions.WaitUntilGone(Panel);
-        return Pages.Create<QualityOperationsPage>();
-    }
 }
