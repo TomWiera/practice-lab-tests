@@ -2,6 +2,7 @@ using System.Globalization;
 using OpenQA.Selenium;
 using PracticeLab.Testing.Core.Application;
 using PracticeLab.Testing.Core.TestData.Models;
+using PracticeLab.Testing.Selenium.Driver;
 using PracticeLab.Testing.Selenium.Pages;
 
 namespace PracticeLab.Selenium.Tests.Pages;
@@ -30,13 +31,13 @@ public sealed class CrmPage(PageActions actions, IPageFactory pages) : BasePage(
 
     public ContactForm Edit(string contactName)
     {
-        RowOf(contactName).FindElement(By.CssSelector("[data-testid^='edit-contact-']")).Click();
+        RowOf(contactName).FindElement(By.CssSelector("[data-testid^='edit-contact-']")).ClickCentered();
         return Pages.Loaded<ContactForm>();
     }
 
     public CrmPage Delete(string contactName)
     {
-        RowOf(contactName).FindElement(By.CssSelector("[data-testid^='delete-contact-']")).Click();
+        RowOf(contactName).FindElement(By.CssSelector("[data-testid^='delete-contact-']")).ClickCentered();
         Actions.WaitUntilGone(RowLocator(contactName));
         return this;
     }

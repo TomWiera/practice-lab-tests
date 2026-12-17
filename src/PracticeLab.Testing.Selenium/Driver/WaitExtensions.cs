@@ -41,12 +41,29 @@ public static class WaitExtensions
     }
 
     public static void ClickWhenReady(this WebDriverWait wait, By locator) =>
-        wait.UntilClickable(locator).Click();
+        wait.UntilClickable(locator).ClickCentered();
 
     public static void TypeWhenReady(this WebDriverWait wait, By locator, string text)
     {
+        ArgumentNullException.ThrowIfNull(wait);
+        ArgumentNullException.ThrowIfNull(text);
         var element = wait.UntilClickable(locator);
+        element.ScrollToCenter();
         element.SendKeys(Keys.Control + "a" + Keys.Control);
-        element.SendKeys(Keys.Delete + text);
+        element.SendKeys(text.Length == 0 ? Keys.Delete : text);
+    }
+
+    // The site scrolls smoothly, so the native scroll before a click can leave the target under the fixed header or outside the viewport.
+    public static void ScrollToCenter(this IWebElement element)
+    {
+        var driver = (IJavaScriptExecutor)((IWrapsDriver)element).WrappedDriver;
+        driver.ExecuteScript("arguments[0].scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });", element);
+    }
+
+    public static void ClickCentered(this IWebElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        element.ScrollToCenter();
+        element.Click();
     }
 }

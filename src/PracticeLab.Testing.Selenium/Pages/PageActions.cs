@@ -37,7 +37,7 @@ public sealed class PageActions(BrowserSession session, WaitFactory waitFactory,
         foreach (var character in text)
         {
             var field = Wait().UntilClickable(locator);
-            field.Click();
+            field.ClickCentered();
             field.SendKeys(Keys.End + character);
         }
 
@@ -55,7 +55,7 @@ public sealed class PageActions(BrowserSession session, WaitFactory waitFactory,
         var checkbox = Wait().UntilClickable(locator);
         if (checkbox.Selected != isChecked)
         {
-            checkbox.Click();
+            checkbox.ClickCentered();
         }
     }
 
