@@ -154,7 +154,7 @@ jobs:
         with:
           path: artifacts
       - name: Publish test results
-        uses: dorny/test-reporter@v2
+        uses: dorny/test-reporter@v3
         with:
           name: test results
           path: artifacts/**/*.trx
