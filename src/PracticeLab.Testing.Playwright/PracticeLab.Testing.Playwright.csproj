@@ -5,7 +5,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" VersionOverride="18.13.0" />
     <PackageReference Include="Microsoft.Playwright.NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" VersionOverride="6.4.0" />
   </ItemGroup>
 
 </Project>
