@@ -17,7 +17,10 @@ All apps are single-page React views on `https://www.wierachowski.pl`. State liv
 
 - Installment form inputs are re-created on every keystroke (the field component is declared inside the render function), so focus is lost after each character. Typing key by key does not work; Playwright `Fill` and character-by-character typing with refocusing do.
 - Installment and checkout fields have visual labels that are not associated with the inputs, product "add to cart" and cart quantity buttons are icon-only without accessible names, and validator inputs have only placeholders.
-- The quality operations detail panel and new issue dialog have no `dialog` role and no focus management.
+- The quality operations detail panel and new issue dialog have no `dialog` role and no focus management. The panel's close button sits under the fixed site header, so it cannot be clicked; only a click on the backdrop closes the panel.
+- Quality operations: issue rows are buttons that contain checkboxes (axe `nested-interactive`) and the status, priority and sort selects have no accessible name (axe `select-name`).
+- The QA checklist page has no `main` landmark.
+- The whole site uses `scroll-behavior: smooth` under a fixed 72 px header, which makes WebDriver's own scroll-then-click land on the header or outside the viewport.
 - Booking compares the chosen date with the UTC date, so around midnight local time "today" can be rejected or accepted differently than the user expects. Its form-level alert always says "Choose a date and at least one guest", even when only the name is invalid.
 - New quality issues get ids from `1043 + number of issues`, so the first new issue is `QO-1049` and numbers are skipped.
 - The checkout form accepts any non-empty card number, expiry and CVV.
