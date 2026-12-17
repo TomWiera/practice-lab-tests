@@ -7,7 +7,7 @@ public sealed class QaChecklistPage(IPage page, PageFactory pages) : BasePage(pa
 {
     public override string Route => AppRoutes.QaChecklist;
 
-    public ILocator Items => Page.GetByRole(AriaRole.Main).GetByRole(AriaRole.Checkbox);
+    public ILocator Items => Page.GetByRole(AriaRole.Checkbox);
 
     protected override ILocator ReadyIndicator => Page.GetByRole(AriaRole.Button, new() { Name = "REST API" });
 
@@ -23,7 +23,7 @@ public sealed class QaChecklistPage(IPage page, PageFactory pages) : BasePage(pa
         var labels = new List<string>();
         for (var index = 0; index < count; index++)
         {
-            var item = Page.GetByRole(AriaRole.Main).Locator("label").Filter(new() { Has = Page.GetByRole(AriaRole.Checkbox) }).Nth(index);
+            var item = Page.Locator("label").Filter(new() { Has = Page.GetByRole(AriaRole.Checkbox) }).Nth(index);
             await item.GetByRole(AriaRole.Checkbox).CheckAsync();
             labels.Add((await item.InnerTextAsync()).Trim());
         }

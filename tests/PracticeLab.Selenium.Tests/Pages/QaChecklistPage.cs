@@ -1,12 +1,13 @@
 using OpenQA.Selenium;
 using PracticeLab.Testing.Core.Application;
+using PracticeLab.Testing.Selenium.Driver;
 using PracticeLab.Testing.Selenium.Pages;
 
 namespace PracticeLab.Selenium.Tests.Pages;
 
 public sealed class QaChecklistPage(PageActions actions, IPageFactory pages) : BasePage(actions, pages)
 {
-    private static readonly By ChecklistItems = By.XPath("//main//label[input[@type='checkbox']]");
+    private static readonly By ChecklistItems = By.XPath("//label[input[@type='checkbox']]");
     private static readonly By ExportMarkdownButton = Locate.Button("Markdown");
 
     public override string Route => AppRoutes.QaChecklist;
@@ -25,13 +26,13 @@ public sealed class QaChecklistPage(PageActions actions, IPageFactory pages) : B
         var labels = Actions.WaitForCount(ChecklistItems, found => found >= count, $"at least {count}").Take(count).ToList();
         foreach (var label in labels)
         {
-            label.FindElement(By.TagName("input")).Click();
+            label.FindElement(By.TagName("input")).ClickCentered();
         }
 
         return labels.Select(label => label.Text.Trim()).ToList();
     }
 
-    public string Progress => Actions.TextOf(By.XPath("//main//span[contains(., '%)')]"));
+    public string Progress => Actions.TextOf(By.XPath("//span[contains(., '%)')]"));
 
     public QaChecklistPage ExportMarkdown()
     {
