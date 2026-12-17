@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+allure-results/
+allure-report/
+playwright-traces/
+artifacts/
+appsettings.Development.json

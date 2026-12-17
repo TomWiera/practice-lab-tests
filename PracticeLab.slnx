@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PracticeLab.Testing.Core/PracticeLab.Testing.Core.csproj" />
+  </Folder>
+</Solution>
