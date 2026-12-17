@@ -12,7 +12,7 @@ public sealed class Navigator(IPage page, PageFactory pages, ILogger logger)
         var target = pages.Create<TPage>();
         logger.LogInformation("Opening {Route}", target.Route);
 
-        await page.GotoAsync(target.Route);
+        await page.GotoAsync(target.Route, new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
         await target.WaitUntilLoadedAsync();
         return target;
     }
