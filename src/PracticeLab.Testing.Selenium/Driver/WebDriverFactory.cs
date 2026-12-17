@@ -31,6 +31,7 @@ public sealed class WebDriverFactory(
             attempt => logger.LogWarning("Browser {Browser} failed to start (attempt {Attempt})", browser.Name, attempt));
 
         driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
+        driver.Manage().Timeouts().PageLoad = browser.NavigationTimeout;
         logger.LogInformation("Started {Browser} (headless: {Headless})", browser.Name, browser.Headless);
         return driver;
     }

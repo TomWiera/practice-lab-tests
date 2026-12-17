@@ -13,6 +13,9 @@ public sealed class BrowserOptions
     [Range(1, 120)]
     public int DefaultTimeoutSeconds { get; init; } = 10;
 
+    [Range(1, 120)]
+    public int NavigationTimeoutSeconds { get; init; } = 30;
+
     [Range(320, 3840)]
     public int WindowWidth { get; init; } = 1366;
 
@@ -23,6 +26,8 @@ public sealed class BrowserOptions
     public string DownloadDirectory { get; init; } = "downloads";
 
     public TimeSpan DefaultTimeout => TimeSpan.FromSeconds(DefaultTimeoutSeconds);
+
+    public TimeSpan NavigationTimeout => TimeSpan.FromSeconds(NavigationTimeoutSeconds);
 }
 
 public enum BrowserName

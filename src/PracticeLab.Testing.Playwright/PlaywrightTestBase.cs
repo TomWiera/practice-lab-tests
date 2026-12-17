@@ -53,6 +53,7 @@ public abstract class PlaywrightTestBase : PageTest
 
         var browser = Scope.Services.GetRequiredService<IOptions<BrowserOptions>>().Value;
         Page.SetDefaultTimeout((float)browser.DefaultTimeout.TotalMilliseconds);
+        Page.SetDefaultNavigationTimeout((float)browser.NavigationTimeout.TotalMilliseconds);
         SetDefaultExpectTimeout((float)browser.DefaultTimeout.TotalMilliseconds);
 
         Navigation = new Navigator(Page, new PageFactory(Scope.Services, Page), Logger);
