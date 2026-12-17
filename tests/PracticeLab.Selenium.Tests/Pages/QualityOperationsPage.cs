@@ -45,7 +45,7 @@ public sealed class QualityOperationsPage(PageActions actions, IPageFactory page
     {
         var spans = Actions.Visible(Locate.TestId($"qualityops-row-{issueId}"))
             .FindElements(By.XPath("./span[position() > 1]"));
-        return new IssueRow(issueId, spans[0].FindElement(By.XPath("./span[1]")).Text, spans[1].Text, spans[2].Text, spans[3].Text);
+        return new IssueRow(issueId, spans[0].FindElement(By.XPath("./*[1]")).Text, spans[1].Text, spans[2].Text, spans[3].Text);
     }
 
     public IReadOnlyList<string> VisibleIssueIds() =>
