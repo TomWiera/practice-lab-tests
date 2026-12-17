@@ -19,7 +19,6 @@ public sealed class AccessibilityTests : PlaywrightTestBase
     [Test]
     [Category(TestCategories.Accessibility)]
     [Scenario(ScenarioIds.Accessibility)]
-    [Ignore("Known app defects: issue rows are buttons that contain checkboxes (nested-interactive) and the filter selects have no accessible name (select-name).")]
     public Task Quality_operations_board_has_no_serious_wcag_violations() => AssertNoBlockingViolationsAsync<QualityOperationsPage>();
 
     private async Task AssertNoBlockingViolationsAsync<TPage>()
