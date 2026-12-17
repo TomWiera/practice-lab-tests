@@ -20,6 +20,8 @@ namespace PracticeLab.Testing.Playwright;
 [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 public abstract class PlaywrightTestBase : PageTest
 {
+    private const float ScreenshotTimeoutMs = 5_000;
+
     private TestScope? _scope;
 
     protected TestScope Scope => _scope ?? throw new InvalidOperationException("The test scope is created in SetUp.");
@@ -70,31 +72,45 @@ public abstract class PlaywrightTestBase : PageTest
     [TearDown]
     public async Task EndTestAsync()
     {
+        try
+        {
+            await SaveFailureArtifactsAsync();
+        }
+        finally
+        {
+            if (_scope is not null)
+            {
+                await _scope.DisposeAsync();
+            }
+        }
+    }
+
+    private async Task SaveFailureArtifactsAsync()
+    {
         var failed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
+        if (!failed)
+        {
+            await Context.Tracing.StopAsync();
+            return;
+        }
+
         var artifactName = string.Concat(TestContext.CurrentContext.Test.Name.Split(Path.GetInvalidFileNameChars()));
         var directory = Path.Combine(TestContext.CurrentContext.WorkDirectory, "playwright-traces");
+        Directory.CreateDirectory(directory);
+        var tracePath = Path.Combine(directory, $"{artifactName}.zip");
 
-        string? tracePath = null;
-        if (failed)
+        try
         {
-            Directory.CreateDirectory(directory);
-            tracePath = Path.Combine(directory, $"{artifactName}.zip");
-
-            var screenshot = await Page.ScreenshotAsync(new PageScreenshotOptions { FullPage = true });
+            var screenshot = await Page.ScreenshotAsync(new PageScreenshotOptions { FullPage = true, Timeout = ScreenshotTimeoutMs });
             AllureApi.AddAttachment("final state", "image/png", screenshot, "png");
+        }
+        catch (TimeoutException exception)
+        {
+            Logger.LogWarning("Final screenshot skipped: {Reason}", exception.Message);
         }
 
         await Context.Tracing.StopAsync(new TracingStopOptions { Path = tracePath });
-
-        if (tracePath is not null)
-        {
-            TestContext.AddTestAttachment(tracePath, "Playwright trace");
-        }
-
-        if (_scope is not null)
-        {
-            await _scope.DisposeAsync();
-        }
+        TestContext.AddTestAttachment(tracePath, "Playwright trace");
     }
 
     protected static Task StepAsync(string name, Func<Task> action) => AllureApi.Step(name, action);
