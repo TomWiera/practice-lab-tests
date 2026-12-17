@@ -14,7 +14,7 @@ public abstract class TestRunSetupBase
     protected abstract void ConfigureServices(IServiceCollection services, IConfiguration configuration, RunContext runContext);
 
     [OneTimeSetUp]
-    public void StartRun()
+    public async Task StartRunAsync()
     {
         var runContext = RunContext.FromEnvironment();
         var configuration = TestConfiguration.Build(runContext);
@@ -28,7 +28,7 @@ public abstract class TestRunSetupBase
             ValidateScopes = true,
             ValidateOnBuild = true,
         });
-        provider.GetRequiredService<IStartupValidator>().Validate();
+        await provider.GetRequiredService<IAsyncStartupValidator>().ValidateAsync();
 
         TestRun.Start(SuiteName, provider);
 
