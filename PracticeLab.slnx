@@ -6,5 +6,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PracticeLab.Selenium.Tests/PracticeLab.Selenium.Tests.csproj" />
+    <Project Path="tests/PracticeLab.Playwright.Tests/PracticeLab.Playwright.Tests.csproj" />
   </Folder>
 </Solution>
