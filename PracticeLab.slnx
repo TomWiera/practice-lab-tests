@@ -3,6 +3,7 @@
     <Project Path="src/PracticeLab.Testing.Core/PracticeLab.Testing.Core.csproj" />
     <Project Path="src/PracticeLab.Testing.Selenium/PracticeLab.Testing.Selenium.csproj" />
     <Project Path="src/PracticeLab.Testing.Playwright/PracticeLab.Testing.Playwright.csproj" />
+    <Project Path="src/PracticeLab.Testing.Api/PracticeLab.Testing.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PracticeLab.Selenium.Tests/PracticeLab.Selenium.Tests.csproj" />
