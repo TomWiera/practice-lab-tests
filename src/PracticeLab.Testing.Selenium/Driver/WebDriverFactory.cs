@@ -4,6 +4,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Firefox;
+using OpenQA.Selenium.Remote;
 using PracticeLab.Testing.Core.Configuration;
 
 namespace PracticeLab.Testing.Selenium.Driver;
@@ -26,13 +27,13 @@ public sealed class WebDriverFactory(
         var browser = browserOptions.Value;
 
         var driver = InfrastructureRetry.Execute(
-            () => Start(browser.Name, options),
+            () => browser.GridUrl is { } grid ? new RemoteWebDriver(grid, options) : Start(browser.Name, options),
             StartAttempts,
             attempt => logger.LogWarning("Browser {Browser} failed to start (attempt {Attempt})", browser.Name, attempt));
 
         driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
         driver.Manage().Timeouts().PageLoad = browser.NavigationTimeout;
-        logger.LogInformation("Started {Browser} (headless: {Headless})", browser.Name, browser.Headless);
+        logger.LogInformation("Started {Browser} (headless: {Headless}, grid: {Grid})", browser.Name, browser.Headless, browser.GridUrl?.ToString() ?? "none");
         return driver;
     }
 

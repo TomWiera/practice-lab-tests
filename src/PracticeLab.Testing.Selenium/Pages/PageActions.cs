@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.Logging;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
@@ -75,6 +76,24 @@ public sealed class PageActions(BrowserSession session, WaitFactory waitFactory,
 
     public IReadOnlyCollection<IWebElement> WaitForCount(By locator, Func<int, bool> expectedCount, string description) =>
         Wait().UntilCount(locator, expectedCount, description);
+
+    // Native date pickers have no keyboard format shared by all browsers, so the value is set the way Playwright's Fill sets it.
+    public void SetDate(By locator, DateOnly date)
+    {
+        var value = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var field = Wait().UntilClickable(locator);
+        field.ScrollToCenter();
+        ((IJavaScriptExecutor)Driver).ExecuteScript(
+            """
+            const [input, value] = arguments;
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            """,
+            field,
+            value);
+        WaitForValue(locator, value);
+    }
 
     private void WaitForValue(By locator, string expected)
     {
