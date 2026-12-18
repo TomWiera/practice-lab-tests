@@ -10,6 +10,8 @@ public sealed class BrowserOptions
 
     public bool Headless { get; init; } = true;
 
+    public Uri? GridUrl { get; init; }
+
     [Range(1, 120)]
     public int DefaultTimeoutSeconds { get; init; } = 10;
 
@@ -24,6 +26,8 @@ public sealed class BrowserOptions
 
     [Required]
     public string DownloadDirectory { get; init; } = "downloads";
+
+    public bool UsesGrid => GridUrl is not null;
 
     public TimeSpan DefaultTimeout => TimeSpan.FromSeconds(DefaultTimeoutSeconds);
 
