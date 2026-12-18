@@ -2,7 +2,7 @@
 
 UI and API test automation for the [Practice Lab](https://www.wierachowski.pl) apps, written twice: once with Selenium WebDriver and once with Playwright for .NET, each in the style of its own tool.
 
-[![ci](https://github.com/TomWiera/practice-lab-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/TomWiera/practice-lab-tests/actions/workflows/ci.yml)
+[![ci](https://github.com/TomWiera/practice-lab-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/TomWiera/practice-lab-tests/actions/workflows/ci.yml) · [Allure report](https://tomwiera.github.io/practice-lab-tests/)
 
 ## What it shows
 
@@ -22,7 +22,7 @@ UI and API test automation for the [Practice Lab](https://www.wierachowski.pl) a
 | Scenario ids and categories as constants | `Core/Scenarios/` |
 | Accessibility checks with axe | `Selenium/Reporting/AccessibilityScanner.cs`, `*/Tests/AccessibilityTests.cs` |
 | Layering rules | `tests/PracticeLab.Architecture.Tests/LayeringTests.cs` |
-| CI: suite per job, browser matrix, Allure and trace artifacts, nightly run | `.github/workflows/ci.yml` |
+| CI: suite per job, browser matrix, Allure report on GitHub Pages with a summary table, nightly run | `.github/workflows/ci.yml` |
 
 Stack: .NET 10, NUnit 4, Selenium 4, Playwright for .NET, Microsoft.Extensions (DI, Options, Logging, Http.Resilience), Bogus, Allure, axe-core, NetArchTest.
 
