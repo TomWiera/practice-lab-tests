@@ -2,7 +2,6 @@ using System.Globalization;
 using OpenQA.Selenium;
 using PracticeLab.Testing.Core.Application;
 using PracticeLab.Testing.Core.TestData.Models;
-using PracticeLab.Testing.Selenium.Driver;
 using PracticeLab.Testing.Selenium.Pages;
 
 namespace PracticeLab.Selenium.Tests.Pages;
@@ -26,7 +25,7 @@ public sealed class BookingPage(PageActions actions, IPageFactory pages) : BaseP
         ArgumentNullException.ThrowIfNull(booking);
         Actions.FillAndVerify(FullName, booking.FullName);
         Actions.FillAndVerify(Email, booking.Email);
-        EnterDate(booking.Date);
+        Actions.SetDate(Date, booking.Date);
         Actions.SelectValue(Guests, booking.Guests.ToString(CultureInfo.InvariantCulture));
         return this;
     }
@@ -47,15 +46,6 @@ public sealed class BookingPage(PageActions actions, IPageFactory pages) : BaseP
 
     public bool IsMarkedInvalid(BookingField field) =>
         Actions.Visible(By.Id(FieldId(field))).GetDomAttribute("aria-invalid") == "true";
-
-    private void EnterDate(DateOnly date)
-    {
-        var field = Actions.Wait().UntilClickable(Date);
-        field.SendKeys(date.ToString("MMddyyyy", CultureInfo.InvariantCulture));
-        var wait = Actions.Wait();
-        wait.Message = $"date field to hold {date:yyyy-MM-dd}";
-        wait.Until(driver => driver.FindElement(Date).GetDomProperty("value") == date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
-    }
 
     private static string FieldId(BookingField field) => field switch
     {
