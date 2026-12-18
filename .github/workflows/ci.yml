@@ -80,6 +80,31 @@ jobs:
   selenium:
     needs: build
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chrome
+            name: Chrome
+          - browser: firefox
+            name: Firefox
+          - browser: edge
+            name: Edge
+    services:
+      grid:
+        image: selenium/standalone-${{ matrix.browser }}:latest
+        ports:
+          - 4444:4444
+        env:
+          SE_NODE_MAX_SESSIONS: 4
+          SE_NODE_OVERRIDE_MAX_SESSIONS: true
+          SE_NODE_ENABLE_MANAGED_DOWNLOADS: true
+        options: >-
+          --shm-size=2g
+          --health-cmd "/opt/bin/check-grid.sh --host 0.0.0.0 --port 4444"
+          --health-interval 5s
+          --health-timeout 10s
+          --health-retries 24
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -89,17 +114,18 @@ jobs:
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', '**/*.csproj') }}
-      - name: Selenium tests (Chrome)
+      - name: Selenium tests on grid (${{ matrix.name }})
         env:
-          PRACTICELAB_Browser__Name: Chrome
+          PRACTICELAB_Browser__Name: ${{ matrix.name }}
+          PRACTICELAB_Browser__GridUrl: http://localhost:4444/
         run: >
           dotnet test tests/PracticeLab.Selenium.Tests -c $CONFIGURATION
           --filter "$TEST_FILTER"
-          --logger "trx;LogFileName=selenium.trx" --results-directory TestResults
+          --logger "trx;LogFileName=selenium-${{ matrix.browser }}.trx" --results-directory TestResults
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: results-selenium
+          name: results-selenium-${{ matrix.browser }}
           path: |
             TestResults/*.trx
             tests/PracticeLab.Selenium.Tests/bin/${{ env.CONFIGURATION }}/net10.0/allure-results
