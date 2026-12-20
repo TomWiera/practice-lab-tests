@@ -20,6 +20,7 @@ UI and API test automation for the [Practice Lab](https://www.wierachowski.pl) a
 | Bounded polling instead of sleeps | `Core/Polling/Poll.cs`, `Selenium/Driver/Downloads.cs` |
 | Checksum generators (PESEL, NIP, REGON, IBAN), builders, seeded Bogus | `Core/TestData/` |
 | Scenario ids and categories as constants | `Core/Scenarios/` |
+| Expert app (Ticket Rush): shadow DOM, payment iframe, second tab, fake browser clock, URL test hooks, price oracle | `Core/Application/Ticket*.cs`, `tests/*/Pages/Ticket*.cs`, `tests/*/Tests/TicketRush*.cs` |
 | Accessibility checks with axe | `Selenium/Reporting/AccessibilityScanner.cs`, `*/Tests/AccessibilityTests.cs` |
 | Layering rules | `tests/PracticeLab.Architecture.Tests/LayeringTests.cs` |
 | CI: suite per job, browser matrix, Allure report on GitHub Pages with a summary table, nightly run | `.github/workflows/ci.yml` |
