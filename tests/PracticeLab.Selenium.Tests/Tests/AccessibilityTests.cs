@@ -1,5 +1,6 @@
 using Allure.NUnit.Attributes;
 using PracticeLab.Selenium.Tests.Pages;
+using PracticeLab.Testing.Core.Application;
 using PracticeLab.Testing.Selenium;
 using PracticeLab.Testing.Selenium.Pages;
 using PracticeLab.Testing.Selenium.Reporting;
@@ -19,10 +20,16 @@ public sealed class AccessibilityTests : SeleniumTestBase
     [Scenario(ScenarioIds.Accessibility)]
     public void Quality_operations_board_has_no_serious_wcag_violations() => AssertNoBlockingViolations<QualityOperationsPage>();
 
-    private void AssertNoBlockingViolations<TPage>()
+    [Test]
+    [Category(TestCategories.Accessibility)]
+    [Scenario(ScenarioIds.Accessibility)]
+    public void Ticket_rush_has_no_serious_wcag_violations() =>
+        AssertNoBlockingViolations<TicketRushPage>(TicketRushHooks.Quiet.ToQuery());
+
+    private void AssertNoBlockingViolations<TPage>(string? query = null)
         where TPage : IPage
     {
-        var page = Step($"Open {typeof(TPage).Name}", Navigation.Open<TPage>);
+        var page = Step($"Open {typeof(TPage).Name}", () => Navigation.Open<TPage>(query));
         var violations = Step("Run axe", () => Resolve<AccessibilityScanner>().Scan());
 
         Assert.That(
