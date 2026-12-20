@@ -19,11 +19,16 @@ public sealed class NavigationService(
 
     public Uri UrlFor(string route) => new(appOptions.Value.BaseUrl, route);
 
+    public string CurrentTab => session.Driver.CurrentWindowHandle;
+
     public TPage Open<TPage>()
+        where TPage : IPage => Open<TPage>(query: null);
+
+    public TPage Open<TPage>(string? query)
         where TPage : IPage
     {
         var page = pages.Create<TPage>();
-        var url = UrlFor(page.Route);
+        var url = UrlFor(string.IsNullOrEmpty(query) ? page.Route : $"{page.Route}?{query}");
 
         logger.LogInformation("Opening {Url}", url);
         session.Driver.Navigate().GoToUrl(url);
@@ -31,6 +36,20 @@ public sealed class NavigationService(
 
         page.WaitUntilLoaded();
         return page;
+    }
+
+    public TPage OpenInNewTab<TPage>(string? query)
+        where TPage : IPage
+    {
+        session.Driver.SwitchTo().NewWindow(WindowType.Tab);
+        return Open<TPage>(query);
+    }
+
+    public TPage SwitchToTab<TPage>(string tab)
+        where TPage : IPage
+    {
+        session.Driver.SwitchTo().Window(tab);
+        return pages.Loaded<TPage>();
     }
 
     private void ApplyLanguageOnce()

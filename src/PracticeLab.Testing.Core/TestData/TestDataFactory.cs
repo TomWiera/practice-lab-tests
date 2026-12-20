@@ -64,6 +64,27 @@ public sealed class TestDataFactory
     public IssueDraft Issue(IssuePriority priority = IssuePriority.High) =>
         new($"{_faker.Hacker.Verb()} {_faker.Hacker.Noun()} fails on save {UniqueSuffix}", "Reporting", priority);
 
+    public TicketBuyer TicketBuyer(IReadOnlyCollection<string> seatIds)
+    {
+        ArgumentNullException.ThrowIfNull(seatIds);
+        var names = new Dictionary<string, string>();
+        foreach (var seatId in seatIds)
+        {
+            string name;
+            do
+            {
+                name = $"{_faker.Name.FirstName()} {_faker.Name.LastName()}";
+            }
+            while (names.ContainsValue(name));
+
+            names[seatId] = name;
+        }
+
+        var firstName = _faker.Name.FirstName();
+        var lastName = _faker.Name.LastName();
+        return new TicketBuyer(names, TestEmail.For(firstName, lastName, UniqueSuffix), $"{firstName} {lastName}");
+    }
+
     public string Pesel() =>
         Generators.Pesel.Generate(_seed.Random, DateOnly.FromDateTime(_faker.Date.Past(50, DateTime.UtcNow.AddYears(-18))), _faker.PickRandom<Sex>());
 

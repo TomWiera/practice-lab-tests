@@ -6,13 +6,17 @@ namespace PracticeLab.Testing.Playwright.Navigation;
 
 public sealed class Navigator(IPage page, PageFactory pages, ILogger logger)
 {
-    public async Task<TPage> OpenAsync<TPage>()
+    public Task<TPage> OpenAsync<TPage>()
+        where TPage : BasePage => OpenAsync<TPage>(query: null);
+
+    public async Task<TPage> OpenAsync<TPage>(string? query)
         where TPage : BasePage
     {
         var target = pages.Create<TPage>();
-        logger.LogInformation("Opening {Route}", target.Route);
+        var address = string.IsNullOrEmpty(query) ? target.Route : $"{target.Route}?{query}";
+        logger.LogInformation("Opening {Route}", address);
 
-        await page.GotoAsync(target.Route, new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
+        await page.GotoAsync(address, new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
         await target.WaitUntilLoadedAsync();
         return target;
     }

@@ -84,3 +84,8 @@ public enum IssuePriority
     Medium,
     Low,
 }
+
+public sealed record TicketBuyer(
+    IReadOnlyDictionary<string, string> NamesBySeat,
+    string Email,
+    string CardHolder);
