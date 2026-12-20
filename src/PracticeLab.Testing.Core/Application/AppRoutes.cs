@@ -8,6 +8,7 @@ public static class AppRoutes
     public const string Installment = "/practice/installment";
     public const string Booking = "/practice/booking";
     public const string QualityOperations = "/practice/quality-operations";
+    public const string TicketRush = "/practice/ticket-rush";
     public const string Generators = "/generators";
     public const string QaChecklist = "/qa-checklist";
 }
