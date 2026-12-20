@@ -21,10 +21,16 @@ public sealed class AccessibilityTests : PlaywrightTestBase
     [Scenario(ScenarioIds.Accessibility)]
     public Task Quality_operations_board_has_no_serious_wcag_violations() => AssertNoBlockingViolationsAsync<QualityOperationsPage>();
 
-    private async Task AssertNoBlockingViolationsAsync<TPage>()
+    [Test]
+    [Category(TestCategories.Accessibility)]
+    [Scenario(ScenarioIds.Accessibility)]
+    public Task Ticket_rush_has_no_serious_wcag_violations() =>
+        AssertNoBlockingViolationsAsync<TicketRushPage>(TicketRushHooks.Quiet.ToQuery());
+
+    private async Task AssertNoBlockingViolationsAsync<TPage>(string? query = null)
         where TPage : BasePage
     {
-        var page = await Navigation.OpenAsync<TPage>();
+        var page = await Navigation.OpenAsync<TPage>(query);
 
         var result = await StepAsync("Run axe", () => Page.Locator("main").RunAxe(new AxeRunOptions
         {
