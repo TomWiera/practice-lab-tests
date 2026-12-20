@@ -48,6 +48,12 @@ public abstract class PlaywrightTestBase : PageTest
         };
     }
 
+    protected async Task<Navigator> OpenTabAsync()
+    {
+        var tab = await Context.NewPageAsync();
+        return new Navigator(tab, new PageFactory(Scope.Services, tab), Logger);
+    }
+
     [SetUp]
     public async Task BeginTestAsync()
     {
